@@ -1,0 +1,382 @@
+1.
+while True:
+    op = input("Zvolte operaci (+, -, *, /): ")                                                                                                    
+    a = float(input("Zadejte první číslo: "))
+    b = float(input("Zadejte druhé číslo: "))
+
+    if op == "+":
+        vysledek = a + b
+    elif op == "-":
+        vysledek = a - b
+    elif op == "*":
+        vysledek = a * b
+    elif op == "/":
+        if b == 0:
+            print("Dělení nulou není možné.")
+            continue
+        vysledek = a / b
+    else:
+        print("Neplatná operace.")
+        continue
+
+    # Pokud jsou čísla celá a výsledek je celý, vypíšeme je bez .0
+    a_str = int(a) if a.is_integer() else a
+    b_str = int(b) if b.is_integer() else b
+    vys_str = int(vysledek) if isinstance(vysledek, float) and vysledek.is_integer() else vysledek
+    print(f"{a_str} {op} {b_str} = {vys_str}")
+
+    ukoncit = input("Chcete pokračovat? (E = konec): ").strip().upper()
+    if ukoncit == "E":
+        break
+
+2.
+ cislo = int(input("Zadejte číslo: "))
+for i in range(11):
+    print(f"{cislo} x {i} = {cislo * i}")  
+
+
+3.
+ n = int(input("Zadejte číslo od 1 do 10: "))
+print("Zadané číslo je sudé" if n % 2 == 0 else "Zadané číslo je liché")
+
+suma = 0
+radek = ""
+for i in range(1, n + 1):
+    radek += str(i)
+    print(radek)
+    for znak in radek:
+        suma += int(znak)
+
+print(f"Výsledná suma pyramidy je: {suma}")
+print(f"Suma je datového typu: {type(suma)}")
+
+4.
+ def umocni(cislo):
+    return cislo ** 2
+
+vstup = float(input("Zadejte číslo: "))
+print(f"Druhá mocnina čísla {vstup} je {umocni(vstup)}")
+
+4.1
+def umocni(cislo, nakolikatou):
+    return cislo ** nakolikatou
+
+cislo = float(input("Zadejte číslo: "))
+mocnitel = int(input("Zadejte mocnitele: "))
+vysledek = umocni(cislo, mocnitel)
+cislo_str = int(cislo) if cislo.is_integer() else cislo
+print(f"{mocnitel}. mocnina čísla {cislo_str} je {vysledek}")
+
+5.
+# Číselná pyramida
+for i in range(1, 4):
+    print("".join(str(x) for x in range(1, i + 1)))
+for i in range(2, 0, -1):
+    print("".join(str(x) for x in range(1, i + 1)))
+
+print()
+
+# Znaková pyramida
+for i in range(3, 0, -1):
+    print("#" * i)
+for i in range(1, 4):
+    print("#" * i)
+
+6.
+while True:
+    cislo = int(input("Zadejte číslo jiné než nulu: "))
+    print(f"zadali jste číslo {cislo}")
+    if cislo == 0:
+        print("Nekonečný cyklus skončil")
+        break
+7.
+pole = [1, 3, 5, 2, 6]
+
+suma = 0
+pocet = 0
+minimum = pole[0]
+maximum = pole[0]
+
+for x in pole:
+    suma += x
+    pocet += 1
+    if x < minimum:
+        minimum = x
+    if x > maximum:
+        maximum = x
+
+prumer = suma / pocet
+
+# Bublinkové řazení (bez sort / sorted)
+serazene = pole[:]
+for i in range(len(serazene)):
+    for j in range(0, len(serazene) - i - 1):
+        if serazene[j] > serazene[j + 1]:
+            serazene[j], serazene[j + 1] = serazene[j + 1], serazene[j]
+
+print(pole)
+print(suma)
+print(prumer)
+print(minimum)
+print(maximum)
+print(serazene)
+
+8. 
+while True:
+    volba = input(
+        "Zadejte\n"
+        "    číslo 1 pro součet\n"
+        "    číslo 2 pro dělení\n"
+        "    číslo 3 pro spojení dvou textů\n"
+        "    cokoli jiného pro konec\n"
+        "    :"
+    )
+
+    if volba == "1":
+        a = int(input("Zadejte první číslo: "))
+        b = int(input("Zadejte druhé číslo: "))
+        print(f"{a} + {b} = {a + b}")
+    elif volba == "2":
+        a = int(input("Zadejte první číslo: "))
+        b = int(input("Zadejte druhé číslo: "))
+        if b == 0:
+            print("Nelze dělit nulou.")
+        else:
+            print(f"{a} / {b} = {a / b}")
+    elif volba == "3":
+        text = input("Zadejte druhý text: ")
+        print(f"Dnes je krásné {text}")
+    else:
+        print("Program skončí, zadali jste špatný znak")
+        break
+
+9. import random
+
+nahodne = random.randint(1, 10)
+print(nahodne)
+print()
+
+for i in range(3, 8):
+    print(i)
+print()
+
+for i in range(1, 11, 2):
+    print(i)
+print()
+
+v_rozmezi = 3 <= nahodne <= 7
+je_liche = nahodne % 2 != 0
+
+if v_rozmezi:
+    print("náhodné číslo je v rozmezí 3 až 7")
+print("náhodné číslo je  liché" if je_liche else "náhodné číslo je sudé")
+if v_rozmezi and je_liche:
+    print("náhodné číslo je liché a v rozmezí 3 až 7")
+
+10.
+jmena = []
+znamky = []
+
+for _ in range(5):
+    jmeno = input("Zadejte jméno: ")
+    znamka = float(input("Zadejte známku této osoby: "))
+    jmena.append(jmeno)
+    znamky.append(znamka)
+
+for jmeno, znamka in zip(jmena, znamky):
+    print(f"{jmeno}  má:  {znamka}")
+
+prumer = sum(znamky) / len(znamky)
+print(f"Průměr třídy je: {round(prumer, 2)}")
+
+11. 
+zaci = {}
+
+for _ in range(5):
+    jmeno = input("Zadejte jméno: ")
+    znamka = float(input("Zadejte známku této osoby: "))
+    zaci[jmeno] = znamka
+
+for jmeno, znamka in zaci.items():
+    print(f"{jmeno}  má:  {znamka}")
+
+prumer = sum(zaci.values()) / len(zaci)
+print(f"Průměr třídy je: {round(prumer, 2)}")
+
+12. 
+matice = [
+    [5, 4, 3, 5, 4, 6],
+    [2, 3, 5, 4, 1, 7],
+    [2, 3, 6, 4, 8, 9],
+]
+
+for radek in matice:
+    print(" ".join(str(x) for x in radek))
+
+suma = sum(x for radek in matice for x in radek)
+pocet = sum(len(radek) for radek in matice)
+prumer = suma / pocet
+
+print(f"Suma je: {suma}")
+print(f"Průměr je: {prumer}")    
+
+13. 
+import random
+import string
+
+delka = int(input("Zadejte délku hesla: "))
+specialni = "!@#$%^&*"
+
+if delka < 4:
+    print("Délka hesla musí být alespoň 4 znaky.")
+else:
+    znaky = [
+        random.choice(string.ascii_lowercase),
+        random.choice(string.ascii_uppercase),
+        random.choice(string.digits),
+        random.choice(specialni),
+    ]
+    vsechny_znaky = string.ascii_lowercase + string.ascii_uppercase + string.digits + specialni
+    znaky.extend(random.choice(vsechny_znaky) for _ in range(delka - 4))
+    random.shuffle(znaky)
+
+    heslo = "".join(znaky)
+    print(f"Vygenerované heslo: {heslo}")
+
+14. 
+import random
+import string
+
+def generuj_heslo(delka):
+    specialni = "!@#$%^&*"
+    znaky = [
+        random.choice(string.ascii_lowercase),
+        random.choice(string.ascii_uppercase),
+        random.choice(string.digits),
+        random.choice(specialni),
+    ]
+    vsechny_znaky = string.ascii_lowercase + string.ascii_uppercase + string.digits + specialni
+    znaky.extend(random.choice(vsechny_znaky) for _ in range(max(0, delka - 4)))
+    random.shuffle(znaky)
+    return "".join(znaky[:delka])
+
+delka = int(input("Zadejte délku hesla pro vygenerování: "))
+print(generuj_heslo(delka))
+
+15. 
+def transpozice(matice):
+    return [list(radek) for radek in zip(*matice)]
+
+def printMatice(matice):
+    for radek in matice:
+        print(" ".join(str(x) for x in radek))
+
+matice = [[1, 2, 3], [4, 5, 6]]
+print("Původní matice:")
+printMatice(matice)
+
+transponovana = transpozice(matice)
+print("Transponovaná matice:")
+printMatice(transponovana)
+
+16. 
+def je_platny_email(email):
+    if email.count("@") != 1:
+        return False
+    lokalni, domena = email.split("@")
+    if not lokalni or not domena:
+        return False
+    if "." not in domena:
+        return False
+    casti_domeny = domena.split(".")
+    if any(cast == "" for cast in casti_domeny):
+        return False
+    return True
+
+with open("emails.txt", "r", encoding="utf-8") as f:
+    radky = [radek.strip() for radek in f if radek.strip()]
+
+platne = []
+neplatne = []
+
+for email in radky:
+    if je_platny_email(email):
+        platne.append(email)
+        print(f"{email} → ✅ platný")
+    else:
+        neplatne.append(email)
+        print(f"{email} → ❌ neplatný")
+
+with open("valid.txt", "w", encoding="utf-8") as f:
+    for email in platne:
+        f.write(email + "\n")
+
+with open("invalid.txt", "w", encoding="utf-8") as f:
+    for email in neplatne:
+        f.write(email + "\n")
+
+print()
+print("✅ Platné adresy uloženy do 'valid.txt'")
+print("❌ Neplatné adresy uloženy do 'invalid.txt'")
+
+
+
+17. 
+playlist = [
+    ["Bohemian Rhapsody", "Queen", "05:55"],
+    ["Blinding Lights", "The Weeknd", "03:20"],
+    ["Shape of You", "Ed Sheeran", "03:53"],
+    ["bad guy", "Billie Eilish", "03:14"],
+    ["Hallelujah", "Leonard Cohen", "04:39"],
+    ["Another One Bites the Dust", "Queen", "03:34"],
+    ["After Hours", "The Weeknd", "01:27"],
+]
+
+def na_sekundy(cas):
+    minuty, sekundy = map(int, cas.split(":"))
+    return minuty * 60 + sekundy
+
+nejdelsi = max(playlist, key=lambda pisnicka: na_sekundy(pisnicka[2]))
+celkem_sekund = sum(na_sekundy(pisnicka[2]) for pisnicka in playlist)
+minuty = celkem_sekund // 60
+sekundy = celkem_sekund % 60
+unikatni_interpreti = {pisnicka[1] for pisnicka in playlist}
+
+print(f"Nejdelší je: {nejdelsi}")
+print(f"Celková délka playlistu je: {minuty} minut {sekundy} sekund")
+print(f"Unikatní interpreta jsou: {unikatni_interpreti}")
+
+
+18. 
+def caesar(text, posun):
+    vysledek = []
+    for znak in text:
+        if "a" <= znak <= "z":
+            zaklad = ord("a")
+            vysledek.append(chr((ord(znak) - zaklad + posun) % 26 + zaklad))
+        elif "A" <= znak <= "Z":
+            zaklad = ord("A")
+            vysledek.append(chr((ord(znak) - zaklad + posun) % 26 + zaklad))
+        else:
+            vysledek.append(znak)
+    return "".join(vysledek)
+
+puvodni = "Ahoj Svete"
+zasifrovano = caesar(puvodni, 5)
+desifrovano = caesar(zasifrovano, -5)
+
+print(f"Původní text: {puvodni}")
+print(f"Zašifrovaný text: {zasifrovano}")
+print(f"Dešifrovaný text: {desifrovano}")
+```[cite: 1]
+
+---
+
+Chcete některé z cvičení upravit, zjednodušit na úroveň, kterou berete ve škole, nebo projít, jak funguje konkrétní část kódu?
+
+
+
+
+
+
+
